@@ -4,7 +4,7 @@
       "title": "La Roulotte",
       "team": "solo",
       "icon": "fa-solid fa-boxes-stacked",
-      "img": "images/projets/default.jpg",
+      "img": "images/projets/la_roulotte.png",
       "tags": ["React", "Java", "Springboot", "PostgreSQL"],
       "desc": "Application de gestion des stocks pour une artisane",
       "wip": true,
