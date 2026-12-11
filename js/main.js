@@ -1,12 +1,11 @@
 // =====================
 // POINT D'ENTRÉE PRINCIPAL
-// On attend que tout le HTML soit chargé (DOMContentLoaded)
-// avant d'exécuter le JS
 // =====================
-document.addEventListener("DOMContentLoaded", () => {
-  if (history.scrollRestoration) {
+
+//Empêche le navigateur d'ouvrir la page au milieu
+if (history.scrollRestoration) {
     history.scrollRestoration = "manual";
-  }
+}
 
   // Petit délai pour laisser le navigateur finir sa restauration
   setTimeout(() => {
@@ -20,8 +19,10 @@ document.addEventListener("DOMContentLoaded", () => {
   //   2. on appelle init() avec les données
   // =====================
   fetch("data/data-dev.json")
-    .then((res) => res.json())
-    .then((data) => init(data));
+    .then((res) => {if (!res.ok) throw new Error (`Erreur chargement des données ${res.status}`); 
+    return res.json();})
+    .then((data) => init(data))
+    .catch((err) => console.error("Données introuvables:", err));
 
   // =====================
   // INITIALISATION
@@ -95,6 +96,5 @@ document.addEventListener("DOMContentLoaded", () => {
           btnTop.classList.remove("visible");
         }
       });
-    }
   }
-});
+}
